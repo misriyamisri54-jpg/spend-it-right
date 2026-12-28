@@ -6,7 +6,7 @@ You tell it what you're launching and how much you can spend. It tells you which
 
 I built this for EnCode 2027 at IIT Guwahati, on the problem statement from Live2.ai.
 
-**Where it stands:** everything runs, but the repo currently ships with *practice data that I generated*, so the scores in `reports/` only prove the code works. Training on real YouTube posts is the next step, and `notebooks/train_on_colab.ipynb` does it.
+**Where it stands:** everything runs, but the repo currently ships with *practice data that I generated*, so the scores in `reports/` only prove the code works. Training on real YouTube posts is the next step, and `notebooks/train_on_colab.ipynb` does it. `notebooks/train_quick.ipynb` is a faster version that uses only the first 1.2 GB of the video file.
 
 ## Run it
 
