@@ -1,0 +1,172 @@
+{
+ "data": {
+  "kind": "practice",
+  "name": "Practice data (invented)",
+  "url": ""
+ },
+ "test_posts": 2985,
+ "test_from": "2019-07-02",
+ "typical_error": {
+  "model": 1.5847729914319517,
+  "creator_recent_average": 1.7280045280171041,
+  "creator_usual": 1.6790363285659855
+ },
+ "error_cut_vs_average": {
+  "value": 0.15986507895641577,
+  "low": 0.1313859118500632,
+  "high": 0.1843013942975527
+ },
+ "range_80": {
+  "holds": 0.7983249581239531,
+  "before_adjusting": 0.7514237855946398
+ },
+ "by_group": {
+  "smaller creators": {
+   "posts": 1493,
+   "typical_error": 1.5748205357641396,
+   "average_error": 1.7411949685534596,
+   "range_holds": 0.7997320830542531
+  },
+  "bigger creators": {
+   "posts": 1492,
+   "typical_error": 1.5918078764212802,
+   "average_error": 1.7024214194559941,
+   "range_holds": 0.796916890080429
+  },
+  "new to the topic (under 3 posts)": {
+   "posts": 1,
+   "typical_error": 2.674839543620235,
+   "average_error": 2.3669153812694472,
+   "range_holds": 1.0
+  },
+  "experienced in the topic (10+ posts)": {
+   "posts": 2453,
+   "typical_error": 1.5847729914319517,
+   "average_error": 1.7349645390070911,
+   "range_holds": 0.7973909498573176
+  }
+ },
+ "plans": {
+  "total_views": {
+   "ours": 10336858.0,
+   "recent_average": 10410125.0,
+   "most_followed": 2499921.0
+  },
+  "wins_vs_most_followed": 11,
+  "wins_vs_recent_average": 4,
+  "runs": 12,
+  "detail": [
+   {
+    "day": "2019-07-02",
+    "topics": [
+     "skincare",
+     "suncare"
+    ],
+    "ours": 1647979.0,
+    "recent_average": 1866202.0,
+    "most_followed": 46126.0
+   },
+   {
+    "day": "2019-07-02",
+    "topics": [
+     "makeup"
+    ],
+    "ours": 524751.0,
+    "recent_average": 601356.0,
+    "most_followed": 29727.0
+   },
+   {
+    "day": "2019-07-02",
+    "topics": [
+     "hair"
+    ],
+    "ours": 1089717.0,
+    "recent_average": 1099106.0,
+    "most_followed": 80800.0
+   },
+   {
+    "day": "2019-07-02",
+    "topics": [
+     "fashion"
+    ],
+    "ours": 1228279.0,
+    "recent_average": 794257.0,
+    "most_followed": 265659.0
+   },
+   {
+    "day": "2019-07-30",
+    "topics": [
+     "skincare",
+     "suncare"
+    ],
+    "ours": 1013116.0,
+    "recent_average": 1012294.0,
+    "most_followed": 1409527.0
+   },
+   {
+    "day": "2019-07-30",
+    "topics": [
+     "makeup"
+    ],
+    "ours": 458249.0,
+    "recent_average": 559323.0,
+    "most_followed": 17920.0
+   },
+   {
+    "day": "2019-07-30",
+    "topics": [
+     "hair"
+    ],
+    "ours": 895794.0,
+    "recent_average": 853642.0,
+    "most_followed": 90692.0
+   },
+   {
+    "day": "2019-07-30",
+    "topics": [
+     "fashion"
+    ],
+    "ours": 595240.0,
+    "recent_average": 559873.0,
+    "most_followed": 119619.0
+   },
+   {
+    "day": "2019-08-27",
+    "topics": [
+     "skincare",
+     "suncare"
+    ],
+    "ours": 1079318.0,
+    "recent_average": 1079318.0,
+    "most_followed": 25897.0
+   },
+   {
+    "day": "2019-08-27",
+    "topics": [
+     "makeup"
+    ],
+    "ours": 356241.0,
+    "recent_average": 385867.0,
+    "most_followed": 42097.0
+   },
+   {
+    "day": "2019-08-27",
+    "topics": [
+     "hair"
+    ],
+    "ours": 684293.0,
+    "recent_average": 708449.0,
+    "most_followed": 133754.0
+   },
+   {
+    "day": "2019-08-27",
+    "topics": [
+     "fashion"
+    ],
+    "ours": 763881.0,
+    "recent_average": 890438.0,
+    "most_followed": 238103.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "widen": 0.08536656632720947,
+ "features": [
+  "recent_vs_usual",
+  "average_vs_usual",
+  "spread",
+  "usual_views",
+  "days_since_post",
+  "posts_per_month",
+  "log_subs",
+  "subs_growth",
+  "views_per_sub",
+  "topic",
+  "topic_count",
+  "topic_lift",
+  "format",
+  "format_count",
+  "format_lift",
+  "topic_momentum"
+ ],
+ "train_posts": 12352,
+ "calibration_posts": 2930,
+ "trained_before": "2019-04-03",
+ "test_from": "2019-07-02",
+ "data": {
+  "kind": "practice",
+  "name": "Practice data (invented)",
+  "url": ""
+ }
+}

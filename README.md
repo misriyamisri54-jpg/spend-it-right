@@ -62,5 +62,3 @@ python -m pytest
 - The four checks measure ordinary posts. A sponsored post may do worse.
 - Topics come from keywords, so some videos are labelled wrong.
 - The total range assumes creators do well or badly independently. A bad week for all of YouTube would break that.
-
-I used an AI assistant (Claude) to help build this.
