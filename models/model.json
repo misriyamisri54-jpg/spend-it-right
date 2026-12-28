@@ -1,5 +1,5 @@
 {
- "widen": 0.08536656632720947,
+ "widen": 0.020746936762796125,
  "features": [
   "recent_vs_usual",
   "average_vs_usual",
@@ -18,13 +18,13 @@
   "format_lift",
   "topic_momentum"
  ],
- "train_posts": 12352,
- "calibration_posts": 2930,
+ "train_posts": 85240,
+ "calibration_posts": 16683,
  "trained_before": "2019-04-03",
  "test_from": "2019-07-02",
  "data": {
-  "kind": "practice",
-  "name": "Practice data (invented)",
-  "url": ""
+  "kind": "real",
+  "name": "YouNiverse (YouTube, 2018-2019), first part of the file only",
+  "url": "https://zenodo.org/records/4650046"
  }
 }

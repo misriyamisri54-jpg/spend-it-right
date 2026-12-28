@@ -28,8 +28,7 @@ def plan_test(data, model, test_from):
             brief = dict(topics=topics, budget=1_000_000, metric="views", risk="balanced", max_creators=6, include=[], exclude=[])
             ours = make_plan(desk, day, brief)["lines"]
             people = desk.look(day, topics)["people"]
-            simple = {n: {**p, "views": p["average"], "low": p["average"]} for n, p in people.items()}
-            avg = solve(simple, brief)
+            avg = solve({n: {**p, "low": p["average"]} for n, p in people.items()}, brief, lambda p: p["average"])
             left, famous = 1_000_000, {}
             for p in sorted(people.values(), key=lambda p: -p["followers"]):
                 if p["price"] <= left and len(famous) < 6:

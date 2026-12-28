@@ -47,10 +47,10 @@ def test_plan_follows_the_model():
     b = start()["brief"]
     before = make_plan(desk, TODAY, b)
     p = desk.look(TODAY, b["topics"])["people"][before["lines"][0]["creator"]]
-    keep = p["views"], p["low"]
-    p["views"], p["low"] = 1.0, 1.0
+    keep = p["views"], p["low"], p["high"]
+    p["views"], p["low"], p["high"] = 1.0, 1.0, 1.0
     after = make_plan(desk, TODAY, b)
-    p["views"], p["low"] = keep
+    p["views"], p["low"], p["high"] = keep
     assert before["lines"][0]["creator"] not in [l["creator"] for l in after["lines"]]
 
 

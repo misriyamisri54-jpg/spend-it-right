@@ -29,26 +29,34 @@ class Desk:
         return self.memo[key]
 
 
-def worth(p, brief, key="views"):
+def mean_views(p):
+    """Average result to expect, from the low, middle and high guesses (Swanson's 30-40-30 rule).
+
+    The middle guess ignores the chance of a big hit; the average counts it.
+    """
+    return .3 * p["low"] + .4 * p["views"] + .3 * p["high"]
+
+
+def worth(p, brief, value=mean_views):
     """What one post is worth to this brief: views (or likes), leaning on the low end when asked to be safe."""
     w = RISK[brief["risk"]]
     if p["audit"]["status"] == "check":
         w = min(1, w + .3)        # numbers in question: trust the optimistic side less
-    v = (1 - w) * p[key] + w * (p["low"] if key == "views" else p[key])
+    v = (1 - w) * value(p) + w * p["low"]
     return v * (p["like_rate"] if brief["metric"] == "likes" else 1) * (.7 + .3 * p["fit"])
 
 
-def options(p, brief, key):
+def options(p, brief, value=mean_views):
     share = CHECK_SHARE if p["audit"]["status"] == "check" else MAX_SHARE
     most = 1 if p["audit"]["status"] == "check" else 3
     out = []
     for k in range(1, most + 1):
         if k * p["price"] <= share * brief["budget"]:
-            out.append((k, -(-k * p["price"] // UNIT), worth(p, brief, key) * sum(REPEAT[:k])))
+            out.append((k, -(-k * p["price"] // UNIT), worth(p, brief, value) * sum(REPEAT[:k])))
     return out
 
 
-def solve(people, brief, key="views"):
+def solve(people, brief, value=mean_views):
     """Exact knapsack: best total worth within the budget and the number of creators."""
     forced = [n for n in brief["include"] if n in people]
     picks, budget, slots = {}, brief["budget"] // UNIT, brief["max_creators"]
@@ -56,7 +64,7 @@ def solve(people, brief, key="views"):
         cost = -(-people[n]["price"] // UNIT)
         if cost <= budget and slots:
             picks[n] = 1; budget -= cost; slots -= 1
-    pool = [(n, options(p, brief, key)) for n, p in people.items()
+    pool = [(n, options(p, brief, value)) for n, p in people.items()
             if n not in forced and n not in brief["exclude"] and p["audit"]["status"] != "hold"]
     pool = [(n, o) for n, o in pool if o]
     best = np.zeros((slots + 1, budget + 1))
@@ -131,7 +139,7 @@ def per_thousand(p):
 def reason_against(p, brief):
     if p["audit"]["status"] == "hold":
         return "Two things look unusual: " + " and ".join(p["audit"]["why"]) + "."
-    if not options(p, brief, "views"):
+    if not options(p, brief):
         return f"One post costs about {rupees(p['price'])}, more than the share of the budget I allow for one creator."
     text = f"Each 1,000 expected views would cost {rupees(round(per_thousand(p)))}, and the money goes further elsewhere."
     return text + (f" Also, this creator {p['audit']['why'][0]}." if p["audit"]["why"] else "")
@@ -163,7 +171,7 @@ def why_not(desk, day, brief, plan, name):
     if p is None:
         if name not in look["seen"]:
             return None, f"{name} has too little recent activity for me to predict anything honest."
-        return None, f"{name} has hardly posted about {' or '.join(brief['topics'])}, so I have nothing to base a prediction on."
+        return None, f"{name} rarely posts about {' or '.join(brief['topics'])}, so they are a poor fit for this brand."
     trial = make_plan(desk, day, {**brief, "include": brief["include"] + [name], "exclude": [e for e in brief["exclude"] if e != name]})
     if name not in [l["creator"] for l in trial["lines"]]:
         return None, f"{name} costs {rupees(p['price'])} for one post, which doesn't fit the budget that is left."

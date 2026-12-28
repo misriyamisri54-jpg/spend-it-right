@@ -3,6 +3,7 @@ import zlib
 import numpy as np
 from pipeline.features import F_IDX, FEATURES, T_IDX, row, snapshot
 
+MIN_FIT = .10      # at least 1 in 10 recent posts must be on the brand's topics
 T_NAME, F_NAME = {v: k for k, v in T_IDX.items()}, {v: k for k, v in F_IDX.items()}
 DAY = np.timedelta64(1, "D")
 
@@ -47,14 +48,15 @@ def audit_facts(c, day):
 
 def campaign_auditor(facts, all_like_rates):
     """'check' means look closer. It is a question to ask, not an accusation."""
-    logs = np.log(np.maximum(all_like_rates, 1e-5))
+    logs = np.log(all_like_rates[all_like_rates > 0])
     mid = np.median(logs)
-    z = (np.log(max(facts["like_rate"], 1e-5)) - mid) / (1.4826 * np.median(np.abs(logs - mid)) + 1e-9)
+    # Zero likes on every video means the creator hides them, which is not a warning sign
+    z = (np.log(facts["like_rate"]) - mid) / (1.4826 * np.median(np.abs(logs - mid)) + 1e-9) if facts["like_rate"] > 0 else 0
     why = []
     if facts["jump"] > .08 and facts["jump_views"] < 1.6:
         why.append(f"gained {facts['jump']:.0%} of their followers in one week without a matching rise in views")
     if z < -2.5:
-        why.append(f"only {facts['like_rate']:.1%} of viewers like a video, far below similar creators")
+        why.append(f"gets likes from only {facts['like_rate']:.1%} of viewers, far fewer than similar creators")
     return {"status": ["ok", "check", "hold"][len(why)], "why": why}
 
 
@@ -75,6 +77,8 @@ def influencer_intel(data, model, day, topics):
         if s is None or np.isnan(s["log_subs"]) or s["days_since_post"] > 45:
             continue
         people[name] = s
+        if s["topic_n"][wanted].sum() < MIN_FIT * s["topic_n"].sum():
+            continue
         for t in wanted:
             if s["topic_n"][t] < 2:           # must have made this kind of content before
                 continue

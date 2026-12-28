@@ -26,6 +26,10 @@ manager's sentence
 
 **No over-promising.** An early version quoted each creator's best-looking format. On practice data its plans lost to simple averages, because picking the highest guess picks the luckiest one. The numbers now cover a creator's usual mix of formats, and the best format is only given as advice.
 
+**Counting the big hits.** The planner values a post by its expected average (30% low, 40% middle, 30% high), not the middle guess, because a few videos get far more views than the rest. I chose this using April to June 2019 only, where it got 1.85 crore real views against 1.02 crore. The final test starts in July. `pipeline/choose_rule.py` repeats the comparison.
+
+**Fit comes first.** At least 1 in 10 of a creator's recent posts must be on the brand's topics. I added this after the first real plan picked creators who had made only two student videos. My first test run, without this rule or the one above, got 1.38 crore views for my plans and 1.29 crore for the average-based ones. I had seen those test results before making these changes, so treat the plan comparison as a guide, not a perfect blind test.
+
 **Exact planning.** The planner checks every way to split the budget in ₹1,000 steps, with up to three posts per creator and a limit on how many creators. No creator gets more than 35%.
 
 **It only asks when it matters.** The app quietly builds the plan for likes as well as views. It asks which one you want only if at least two creators would change.
