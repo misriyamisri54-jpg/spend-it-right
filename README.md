@@ -12,7 +12,7 @@ It learned from 85,240 real YouTube posts and was tested on 16,755 newer ones.
 
 | Check | Result |
 |---|---|
-| Typical error of the model | **1.70x**, meaning it's usually within 1.7 times the real views |
+| Typical error of the model | **1.70x**, meaning half of its guesses are within 1.7 times the real views |
 | Guessing the creator's recent average | 2.19x |
 | Guessing the creator's middle (median) post | 1.73x |
 | The 80% range | held 79.1% of real results |

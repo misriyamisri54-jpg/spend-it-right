@@ -11,7 +11,7 @@ Data: YouNiverse (YouTube, 2018-2019), first part of the file only. Tested on 16
 | Creator's middle (median) post | 1.73x |
 | Language model | not run yet, needs an API key |
 
-1.50x means the guess is usually within 1.5 times the real views. Average error is 31.8% lower than the recent average (95% range 29.0% to 34.2%).
+1.50x means half of the guesses are within 1.5 times the real views. Average error is 31.8% lower than the recent average (95% range 29.0% to 34.2%).
 
 ## 3. Is the 80% range honest?
 

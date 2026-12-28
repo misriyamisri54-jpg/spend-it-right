@@ -15,7 +15,7 @@ BRIEFS = [["skincare", "suncare"], ["makeup"], ["hair"], ["fashion"]]
 
 
 def wrong_by(pred, real):
-    """Typical error as a multiple: 1.5 means usually within 1.5x of the real views."""
+    """Typical error as a multiple: 1.5 means half the guesses are within 1.5x of the real views."""
     return float(np.exp(np.median(np.abs(pred - real))))
 
 
@@ -108,7 +108,7 @@ def write_up(r):
              "## 1 and 2. Later posts, against simple guesses\n", "| Guess | Typical error |\n|---|---|",
              f"| Our model | {e['model']:.2f}x |", f"| Creator's recent average | {e['creator_recent_average']:.2f}x |", f"| Creator's middle (median) post | {e['creator_usual']:.2f}x |",
              (f"| Language model, {lm['posts']} posts | {lm['language_model']:.2f}x (ours on the same posts: {lm['our_model']:.2f}x) |" if lm else "| Language model | not run yet, needs an API key |"),
-             f"\n1.50x means the guess is usually within 1.5 times the real views. Average error is {g['value']:.1%} lower than the recent average (95% range {g['low']:.1%} to {g['high']:.1%}).\n",
+             f"\n1.50x means half of the guesses are within 1.5 times the real views. Average error is {g['value']:.1%} lower than the recent average (95% range {g['low']:.1%} to {g['high']:.1%}).\n",
              "## 3. Is the 80% range honest?\n", f"{r['range_80']['holds']:.1%} of real results fell inside it (before adjusting: {r['range_80']['before_adjusting']:.1%}).\n",
              "| Group | Posts | Our error | Recent average | Range holds |\n|---|---|---|---|---|"]
     lines += [f"| {k} | {v['posts']:,} | {v['typical_error']:.2f}x | {v['average_error']:.2f}x | {v['range_holds']:.0%} |" for k, v in r["by_group"].items()]
