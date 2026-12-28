@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+lightgbm
+pandas
+numpy
+pyarrow
+pytest
